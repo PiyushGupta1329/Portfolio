@@ -1,170 +1,148 @@
-// import { motion } from 'framer-motion'
+import React from 'react';
+import { motion, useMotionValue, useTransform, useSpring } from 'framer-motion';
 
-// const Skills = () => {
-//   const skills = [
-//     'Html', 'CSS', 'Java', 'SpringBoot', 'Maven', 'Hibernate', 'Sql', 'HQL', 'JDBC',
-//     'Vibe Coding', 'Prompt Engineering', 'Leadership', 'Public Speaking',
-//     'Project Management', 'AWS', 'Python'
-//   ]
+const SkillCard = ({ name, index }) => {
+  const x = useMotionValue(0);
+  const y = useMotionValue(0);
 
-//   // Duplicate skills for seamless marquee effect
-//   const duplicatedSkills = [...skills, ...skills]
+  const rotateX = useSpring(useTransform(y, [-60, 60], [15, -15]), { stiffness: 300, damping: 30 });
+  const rotateY = useSpring(useTransform(x, [-60, 60], [-15, 15]), { stiffness: 300, damping: 30 });
 
-//   const borderColors = [
-//     'border-b-blue-500 border-r-red-400',
-//     'border-b-green-500 border-r-yellow-500',
-//     'border-b-purple-500 border-r-pink-500',
-//     'border-b-indigo-500 border-r-teal-500',
-//     'border-b-orange-500 border-r-cyan-500',
-//     'border-b-red-500 border-r-blue-500',
-//     'border-b-yellow-500 border-r-green-500',
-//     'border-b-pink-500 border-r-purple-500',
-//     'border-b-teal-500 border-r-indigo-500',
-//     'border-b-cyan-500 border-r-orange-500',
-//     'border-b-gray-500 border-r-black',
-//     'border-b-lime-500 border-r-rose-500',
-//     'border-b-emerald-500 border-r-violet-500',
-//     'border-b-sky-500 border-r-amber-500',
-//     'border-b-slate-500 border-r-stone-500',
-//     'border-b-zinc-500 border-r-neutral-500'
-//   ]
+  function handleMouseMove(event) {
+    const rect = event.currentTarget.getBoundingClientRect();
+    const centerX = rect.left + rect.width / 2;
+    const centerY = rect.top + rect.height / 2;
+    x.set(event.clientX - centerX);
+    y.set(event.clientY - centerY);
+  }
 
-//   return (
-//     <section id="skills" className="section-padding bg-white dark:bg-gray-900">
-//       <div className="container-max">
-//         <motion.div
-//           initial={{ opacity: 0, y: 30 }}
-//           whileInView={{ opacity: 1, y: 0 }}
-//           viewport={{ once: true }}
-//           transition={{ duration: 0.8 }}
-//           className="text-center mb-16"
-//         >
-//           <h2 className="text-3xl lg:text-4xl font-bold text-gray-900 dark:text-white mb-4">
-//             Skills & Technologies
-//           </h2>
-//           <p className="text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
-//             A comprehensive toolkit for building modern, scalable applications
-//           </p>
-//         </motion.div>
+  function handleMouseLeave() {
+    x.set(0);
+    y.set(0);
+  }
 
-//         <div className="overflow-hidden py-8">
-//           <motion.div
-//             className="flex items-center gap-6"
-//             animate={{ x: [0, -120 * skills.length] }}
-//             transition={{
-//               x: {
-//                 repeat: Infinity,
-//                 repeatType: "loop",
-//                 duration: 25,
-//                 ease: "linear",
-//               },
-//             }}
-//             style={{ width: `${duplicatedSkills.length * 140}px` }}
-//           >
-//             {duplicatedSkills.map((skill, index) => (
-//               <motion.div
-//                 key={`${skill}-${index}`}
-//                 whileHover={{ scale: 1.05 }}
-//                 className={`flex-shrink-0 px-6 py-3 bg-white dark:bg-gray-800 text-gray-900 dark:text-white text-sm font-medium border-b-2 border-r-2 ${borderColors[index % borderColors.length]} shadow-lg cursor-default`}
-//                 style={{
-//                   boxShadow: `2px 2px 0px 0px ${borderColors[index % borderColors.length].split(' ')[1].replace('border-r-', '').replace('-500', '')}`,
-//                 }}
-//               >
-//                 {skill}
-//               </motion.div>
-//             ))}
-//           </motion.div>
-//         </div>
-//       </div>
-//     </section>
-//   )
-// }
-
-// export default Skills
-
-import { motion } from "framer-motion"
-
-const skillsRow1 = [
-  "HTML", "CSS", "Java", "Spring Boot",
-  "Maven", "Hibernate", "SQL", "HQL"
-]
-
-const skillsRow2 = [
-  "JDBC", "Vibe Coding", "Prompt Engineering",
-  "Leadership", "Public Speaking",
-  "Project Management", "AWS", "Python"
-]
-
-const borderColors = [
-  "border-b-blue-500 border-r-red-500",
-  "border-b-green-500 border-r-yellow-500",
-  "border-b-purple-500 border-r-pink-500",
-  "border-b-indigo-500 border-r-teal-500",
-  "border-b-orange-500 border-r-cyan-500",
-  "border-b-rose-500 border-r-lime-500"
-]
-
-const SkillBadge = ({ text, index }) => (
-  <div
-    className={`
-      mx-4 px-4 py-2 text-sm font-medium whitespace-nowrap
-      bg-white dark:bg-gray-800
-      text-gray-900 dark:text-white
-      border-b-2 border-r-2
-      ${borderColors[index % borderColors.length]}
-      shadow-sm select-none rounded-xl
-    `}
-  >
-    {text}
-  </div>
-)
+  return (
+    <motion.div
+      style={{ rotateX, rotateY, perspective: 1000 }}
+      onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ delay: index * 0.05, duration: 0.5 }}
+      whileHover={{ y: -5 }}
+      className="relative group cursor-default"
+    >
+      <div className="absolute inset-0 bg-gradient-to-br from-[#00E5FF]/20 to-pink-500/20 rounded-2xl blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+      
+      <div className="relative glass-panel rounded-2xl p-5 border border-white/10 hover:border-[#00E5FF]/40 transition-colors duration-300 flex flex-col items-center justify-center gap-3 overflow-hidden">
+        {/* Animated Background Ornament */}
+        <div className="absolute top-0 right-0 w-20 h-20 bg-gradient-to-br from-[#00E5FF]/5 to-transparent rounded-full -translate-y-1/2 translate-x-1/2 group-hover:scale-150 transition-transform duration-700" />
+        
+        <div className="w-10 h-10 rounded-full bg-slate-900/50 flex items-center justify-center border border-white/5 group-hover:border-[#00E5FF]/30 transition-colors shadow-inner">
+          <div className="w-2 h-2 rounded-full bg-[#00E5FF] animate-pulse" />
+        </div>
+        
+        <span className="text-sm font-bold tracking-wider text-slate-300 group-hover:text-white transition-colors">
+          {name}
+        </span>
+        
+        <div className="w-full h-0.5 bg-white/5 mt-2 rounded-full overflow-hidden">
+          <motion.div 
+            initial={{ width: 0 }}
+            whileInView={{ width: "100%" }}
+            viewport={{ once: true }}
+            transition={{ delay: index * 0.1 + 0.5, duration: 1 }}
+            className="h-full bg-gradient-to-r from-[#00E5FF] to-pink-500 opacity-30" 
+          />
+        </div>
+      </div>
+    </motion.div>
+  );
+};
 
 const Skills = () => {
+  const categories = [
+    {
+      title: "Core Technologies",
+      skills: ["Java", "Python", "SQL", "Spring Boot", "Hibernate", "Maven", "HQL", "JDBC"]
+    },
+    {
+      title: "Frontend & Web",
+      skills: ["HTML", "CSS", "React.js", "Tailwind CSS", "JavaScript"]
+    },
+    {
+      title: "Modern Workflow",
+      skills: ["Prompt Engineering", "Vibe Coding", "AWS", "Google Cloud", "Agile"]
+    },
+    {
+      title: "Leadership & Impact",
+      skills: ["Leadership", "Public Speaking", "Project Management", "Event Planning"]
+    }
+  ];
+
   return (
-    <section id="skills" className="section-padding bg-white dark:bg-gray-900">
-      <div className="container-max">
+    <section id="skills" className="relative py-24 pb-32 overflow-hidden">
+      {/* Dynamic Background Glows */}
+      <div className="absolute top-1/4 -left-1/4 w-[600px] h-[600px] bg-[#00E5FF]/5 rounded-full blur-[120px] -z-10 animate-pulse" />
+      <div className="absolute bottom-1/4 -right-1/4 w-[500px] h-[500px] bg-pink-500/5 rounded-full blur-[120px] -z-10 animate-pulse" style={{ animationDelay: '2s' }} />
 
-        {/* Header */}
-        <div className="text-center mb-10">
-          <h2 className="text-3xl lg:text-4xl font-bold text-gray-900 dark:text-white">
-            Skills
-          </h2>
-          <p className="text-gray-600 dark:text-gray-300 mt-2">
-            Technologies and strengths I work with
-          </p>
+      <div className="container mx-auto px-6 relative z-10">
+        <div className="max-w-3xl mb-16 px-4">
+          <motion.div
+            initial={{ opacity: 0, x: -20 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            className="flex items-center gap-3 mb-6"
+          >
+            <div className="h-0.5 w-12 bg-[#00E5FF]" />
+            <span className="text-[#00E5FF] font-black tracking-[0.3em] uppercase text-xs">Architectural Stack</span>
+          </motion.div>
+          
+          <motion.h2
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="text-5xl md:text-7xl font-black text-white tracking-tighter mb-8"
+            style={{ fontFamily: "'Space Grotesk', sans-serif" }}
+          >
+            TECHNICAL <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#00E5FF] to-pink-500">ARSENAL</span>
+          </motion.h2>
+          
+          <motion.p
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true }}
+            className="text-slate-400 text-lg font-medium leading-relaxed"
+          >
+            A curated collection of tools and technologies I use to architect high-performance solutions and intuitive user experiences.
+          </motion.p>
         </div>
 
-        {/* Marquee Container */}
-        <div className="rounded-3xl bg-neutral-900/50 border border-white/10 backdrop-blur-sm overflow-hidden py-10 flex flex-col gap-8">
-
-          {/* Row 1 */}
-          <motion.div
-            className="flex whitespace-nowrap w-max"
-            animate={{ x: ["0%", "-50%"] }}
-            transition={{ repeat: Infinity, duration: 22, ease: "linear" }}
-          >
-            {[...skillsRow1, ...skillsRow1].map((skill, i) => (
-              <SkillBadge key={`r1-${i}`} text={skill} index={i} />
-            ))}
-          </motion.div>
-
-          {/* Row 2 */}
-          <motion.div
-            className="flex whitespace-nowrap w-max"
-            animate={{ x: ["-50%", "0%"] }}
-            transition={{ repeat: Infinity, duration: 26, ease: "linear" }}
-          >
-            {[...skillsRow2, ...skillsRow2].map((skill, i) => (
-              <SkillBadge key={`r2-${i}`} text={skill} index={i + 4} />
-            ))}
-          </motion.div>
-
+        <div className="flex flex-col gap-16">
+          {categories.map((cat, catIdx) => (
+            <div key={catIdx} className="relative">
+              <motion.h3
+                initial={{ opacity: 0 }}
+                whileInView={{ opacity: 1 }}
+                viewport={{ once: true }}
+                className="text-white/40 text-xs font-black tracking-[0.4em] uppercase mb-8 ml-4 flex items-center gap-4"
+              >
+                {cat.title}
+                <div className="flex-1 h-px bg-white/5" />
+              </motion.h3>
+              
+              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-6">
+                {cat.skills.map((skill, i) => (
+                  <SkillCard key={skill} name={skill} index={i + (catIdx * 6)} />
+                ))}
+              </div>
+            </div>
+          ))}
         </div>
-
       </div>
     </section>
-  )
-}
+  );
+};
 
-export default Skills
-
+export default Skills;

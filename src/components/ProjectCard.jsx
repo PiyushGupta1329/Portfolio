@@ -1,8 +1,36 @@
-import { motion } from 'framer-motion'
+import { motion, useMotionValue, useTransform, useSpring } from 'framer-motion'
 import { useState, useEffect } from 'react'
 import MediaModal from './MediaModal'
 
 const ProjectCard = ({ project, index }) => {
+  const x = useMotionValue(0);
+  const y = useMotionValue(0);
+
+  const mouseXSpring = useSpring(x);
+  const mouseYSpring = useSpring(y);
+
+  const rotateX = useTransform(mouseYSpring, [-0.5, 0.5], ["17.5deg", "-17.5deg"]);
+  const rotateY = useTransform(mouseXSpring, [-0.5, 0.5], ["-17.5deg", "17.5deg"]);
+
+  const handleMouseMove = (e) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const width = rect.width;
+    const height = rect.height;
+    const mouseX = e.clientX - rect.left;
+    const mouseY = e.clientY - rect.top;
+
+    const xPct = mouseX / width - 0.5;
+    const yPct = mouseY / height - 0.5;
+
+    x.set(xPct);
+    y.set(yPct);
+  };
+
+  const handleMouseLeave = () => {
+    x.set(0);
+    y.set(0);
+  };
+
   const [images, setImages] = useState([])
   const [videos, setVideos] = useState([])
   const [currentImageIndex, setCurrentImageIndex] = useState(0)
@@ -27,7 +55,6 @@ const ProjectCard = ({ project, index }) => {
       for (let i = 1; i <= 6; i++) {
         foundImages.push(`/images/projects/raahi/prototypepic_${i}.jpg`)
       }
-      foundVideos.push('/videos/projects/raahi/RAAHI SIH24 video.mp4')
     }
 
     if (project.folder === 'ucl') {
@@ -74,9 +101,21 @@ const ProjectCard = ({ project, index }) => {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.6, delay: index * 0.1 }}
-        whileHover={{ y: -8 }}
-        className="card group overflow-hidden"
+        onMouseMove={handleMouseMove}
+        onMouseLeave={handleMouseLeave}
+        style={{
+          rotateX,
+          rotateY,
+          transformStyle: "preserve-3d",
+        }}
+        className="card group overflow-hidden relative"
       >
+        <div 
+          style={{
+            transform: "translateZ(75px)",
+            transformStyle: "preserve-3d",
+          }}
+        >
         {/* MEDIA */}
         <div className="relative mb-4 -mt-6 -mx-6 h-48 overflow-hidden bg-gray-100 dark:bg-gray-800">
           {showVideo && videos.length > 0 ? (
@@ -195,6 +234,7 @@ const ProjectCard = ({ project, index }) => {
         >
           View Project →
         </a>
+        </div>
       </motion.div>
     </>
   )
