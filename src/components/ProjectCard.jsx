@@ -33,7 +33,6 @@ const ProjectCard = ({ project, index }) => {
 
   const [images, setImages] = useState([])
   const [videos, setVideos] = useState([])
-  const [currentImageIndex, setCurrentImageIndex] = useState(0)
   const [showVideo, setShowVideo] = useState(false)
   const [isExpanded, setIsExpanded] = useState(false)
   const [modalOpen, setModalOpen] = useState(false)
@@ -73,12 +72,6 @@ const ProjectCard = ({ project, index }) => {
     setVideos(foundVideos)
   }, [project.folder])
 
-  const nextImage = () =>
-    setCurrentImageIndex((prev) => (prev + 1) % images.length)
-
-  const prevImage = () =>
-    setCurrentImageIndex((prev) => (prev - 1 + images.length) % images.length)
-
   const openModal = (type = 'image', index = 0) => {
     setModalInitialType(type)
     setModalInitialIndex(index)
@@ -117,7 +110,7 @@ const ProjectCard = ({ project, index }) => {
           }}
         >
         {/* MEDIA */}
-        <div className="relative mb-4 -mt-6 -mx-6 h-48 overflow-hidden bg-gray-100 dark:bg-gray-800">
+        <div className="relative mb-4 -mt-6 -mx-6 h-48 bg-gray-100 dark:bg-gray-800">
           {showVideo && videos.length > 0 ? (
             <video
               key="project-video"
@@ -129,38 +122,17 @@ const ProjectCard = ({ project, index }) => {
               preload="metadata"
             />
           ) : images.length > 0 ? (
-            <>
-              <img
-                src={images[currentImageIndex]}
-                alt={project.title}
-                className="w-full h-full object-cover cursor-pointer transition-transform duration-300 group-hover:scale-105"
-                onClick={() => openModal('image', currentImageIndex)}
-              />
-
-              {images.length > 1 && (
-                <>
-                  <button
-                    onClick={(e) => {
-                      e.stopPropagation()
-                      prevImage()
-                    }}
-                    className="absolute left-3 top-1/2 -translate-y-1/2 bg-white p-2 rounded-full shadow opacity-0 group-hover:opacity-100"
-                  >
-                    ‹
-                  </button>
-
-                  <button
-                    onClick={(e) => {
-                      e.stopPropagation()
-                      nextImage()
-                    }}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 bg-white p-2 rounded-full shadow opacity-0 group-hover:opacity-100"
-                  >
-                    ›
-                  </button>
-                </>
-              )}
-            </>
+            <div className="flex overflow-x-auto h-full snap-x snap-mandatory">
+              {images.map((img, idx) => (
+                <img
+                  key={idx}
+                  src={img}
+                  alt={`${project.title} ${idx + 1}`}
+                  className="w-full h-full object-cover cursor-pointer flex-shrink-0 snap-center transition-transform duration-300 hover:scale-105"
+                  onClick={() => openModal('image', idx)}
+                />
+              ))}
+            </div>
           ) : (
             <div className="w-full h-full flex items-center justify-center">
               {project.title}

@@ -44,7 +44,7 @@ const HeroStitch = () => {
             transition={{ delay: 0.3, duration: 0.8 }}
             className="text-lg md:text-xl text-slate-400 mb-8 max-w-xl leading-relaxed"
           >
-            Full Stack Developer & Software Architect. 
+            Full Stack Developer. 
             Crafting digital ecosystems with <span className="text-[#00E5FF]">precision logic</span> and <span className="text-pink-400">creative fluidity</span>.
           </motion.p>
 
@@ -56,13 +56,14 @@ const HeroStitch = () => {
             >
               View Work
             </motion.button>
-            <motion.button
+            <motion.a
+              href="#contact"
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
-              className="px-8 py-4 bg-white/5 backdrop-blur-md border border-white/10 rounded-xl font-bold text-white hover:bg-white/10 transition-colors"
+              className="px-8 py-4 bg-white/5 backdrop-blur-md border border-white/10 rounded-xl font-bold text-white hover:bg-white/10 transition-colors inline-block"
             >
               Get in Touch
-            </motion.button>
+            </motion.a>
           </div>
         </motion.div>
 
