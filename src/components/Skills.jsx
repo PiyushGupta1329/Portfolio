@@ -64,20 +64,20 @@ const SkillCard = ({ name, index }) => {
 const Skills = () => {
   const categories = [
     {
-      title: "Core Technologies",
-      skills: ["Java", "Python", "SQL", "Spring Boot", "Hibernate", "Maven", "HQL", "JDBC"]
+      title: "Backend & Systems",
+      skills: ["C#", "ASP.NET Core", "Java", "Spring Boot", "SQL", "REST APIs", "Swagger / OpenAPI", "RBAC"]
     },
     {
       title: "Frontend & Web",
-      skills: ["HTML", "CSS", "React.js", "Tailwind CSS", "JavaScript"]
+      skills: ["React.js", "JavaScript", "HTML", "CSS", "Tailwind CSS"]
     },
     {
-      title: "Modern Workflow",
-      skills: ["Prompt Engineering", "Vibe Coding", "AWS", "Google Cloud", "Agile"]
+      title: "Cloud & DevOps",
+      skills: ["AWS", "Google Cloud", "Agile", "Hibernate", "Maven", "Git"]
     },
     {
-      title: "Leadership & Impact",
-      skills: ["Leadership", "Public Speaking", "Project Management", "Event Planning"]
+      title: "Innovation & Workflow",
+      skills: ["Prompt Engineering", "Vibe Coding", "Leadership", "Project Management"]
     }
   ];
 

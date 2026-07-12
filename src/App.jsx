@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
 import Lenis from 'lenis'
 import HeroStitch from './components/HeroStitch'
+import Experience from './components/Experience'
 import Skills from './components/Skills'
 import Projects from './components/Projects'
 import Achievements from './components/Achievements'
@@ -53,6 +54,7 @@ function App() {
         <Navigation />
         <main>
           <HeroStitch />
+          <Experience />
           <Skills />
           <Projects />
           <Achievements />
